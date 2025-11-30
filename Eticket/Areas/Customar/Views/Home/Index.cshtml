@@ -1,0 +1,86 @@
+﻿@using Eticket.Models.Enum
+
+
+@model IEnumerable<Movies>
+
+
+<!-- Main Section -->
+<section class="main-section">
+    <div class="container">
+        <h2 class="section-title">Now Showing</h2>
+        <div class="row">
+            @foreach(var item in Model)
+            {
+                <!-- Movie Card 1 -->
+                <div class="col-lg-6 mb-4">
+                    <div class="movie-card " >
+                        <div class="movie-title">@item.Name</div>
+                        <div class="card-content ">
+                            <div class="movie-info ">
+                                <div class="info-item ">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span class="info-label">Price:</span>
+                                    <span>@item.Price.ToString("c")</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-film"></i>
+                                    <span class="info-label">Cinema:</span>
+                                    <span>@item.Cinema</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span class="info-label">Start Date:</span>
+                                    <span>@item.StartDate</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span class="info-label">End Date:</span>
+                                    <span>@item.EndDate</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-tags"></i>
+                                    <span class="info-label">Category:</span>
+                                    <span>@item.Category.Name</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span class="info-label">Status:</span>
+         @*                            @if(item.MovieStatus == MovieStatus.avalible)
+                                    {
+                                        <span class="badge bg-success">avalible</span>
+                                    }
+                                    else if (item.MovieStatus == MovieStatus.expired)
+                                    {
+                                        <span class="badge bg-black">expired</span>
+									}
+                                    else if (item.MovieStatus == MovieStatus.ComingSoon)
+                                    {
+                                        <span class="badge bg-warning">ComingSoon</span>
+
+                                    } *@
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn-custom btn-details">More Details</button>
+                                    @* @if (item.MovieStatus == MovieStatus.avalible)
+                                    {
+                                        <button class="btn btn-success">Book Ticket</button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-success disabled opacity-50" disabled>
+                                            Book Ticket
+                                        </button>
+                                    } *@
+                                </div>
+                            </div>
+                            <div class="movie-poster">
+                                <img src="~/images/movies/@item.ImgUrl"
+                                     alt="Movie Poster">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
